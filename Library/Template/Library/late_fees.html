@@ -1,0 +1,43 @@
+{% extends "Library/base.html" %}
+{% block title %}Late Fees{% endblock %}
+{% block content %}
+<section class="late-fees-dashboard" aria-labelledby="late-fees-title">
+    <header class="late-fees-header">
+        <div>
+            <p class="eyebrow">Circulation desk</p>
+            <h1 id="late-fees-title">Late fees</h1>
+            <p class="late-fees-subtitle">Outstanding charges for items that have passed their due date.</p>
+        </div>
+        <p class="report-time"><span>Report generated</span><time datetime="{{ report_generated_at|date:'c' }}">{{ report_generated_at|date:"M j, Y · g:i A" }}</time></p>
+    </header>
+
+    <div class="late-fees-stats" aria-label="Late fee summary">
+        <article class="fee-stat"><span class="fee-stat-label">Overdue loans</span><strong>{{ loans|length }}</strong><span class="fee-stat-detail">Require follow-up</span></article>
+        <article class="fee-stat fee-stat-emphasis"><span class="fee-stat-label">Outstanding fees</span><strong> GHS {{ total_fees|floatformat:0 }}</strong><span class="fee-stat-detail">Calculated at report time</span></article>
+    </div>
+
+    <form class="late-fees-search" method="get">
+        <label for="late-fees-search">Find an overdue loan</label>
+        <div class="search-control"><input id="late-fees-search" type="search" name="search" value="{{ search }}" placeholder="Member name, ID, title, or ISBN"><button type="submit">Search</button></div>
+    </form>
+
+    <div class="late-fees-table-wrap">
+        <table class="late-fees-table">
+            <thead><tr><th scope="col">Member</th><th scope="col">Book</th><th scope="col">Due date</th><th scope="col">Time overdue</th><th scope="col">Late fee</th></tr></thead>
+            <tbody>
+                {% for loan in loans %}
+                <tr>
+                    <td><strong>{{ loan.member.first_name }} {{ loan.member.last_name }}</strong><span class="member-id">{{ loan.member.membership_id }}</span></td>
+                    <td><strong>{{ loan.book.title }}</strong><span class="book-isbn">ISBN {{ loan.book.isbn }}</span></td>
+                    <td><time datetime="{{ loan.due_date|date:'Y-m-d' }}">{{ loan.due_date|date:"M j, Y" }}{% if loan.due_time %}<span class="due-time">{{ loan.due_time|time:"g:i A" }}</span>{% endif %}</time></td>
+                    <td><span class="late-days">{{ loan.days_late }} day{{ loan.days_late|pluralize }} late</span></td>
+                    <td><strong class="fee-amount">GHS {{ loan.late_fee|floatformat:2 }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr><td class="late-fees-empty" colspan="5"><strong>No overdue loans found.</strong><span>All active loans are within their due date, or none match your search.</span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

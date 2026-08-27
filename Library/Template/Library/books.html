@@ -1,0 +1,59 @@
+{% extends "Library/base.html" %}
+{% block title %}Books | ShelfLife{% endblock %}
+{% block content %}
+<section class="books-dashboard" aria-labelledby="books-title">
+    <header class="books-header">
+        <div>
+            <p class="eyebrow">Library catalogue</p>
+            <h1 id="books-title">Books</h1>
+            <p>Search, review, and maintain the collection from one place.</p>
+        </div>
+        <a class="catalogue-add-button" href="{% url 'create_book' %}">Add a book</a>
+    </header>
+
+    <div class="catalogue-stats" aria-label="Collection summary">
+        <article><span>Titles shown</span><strong>{{ book_count }}</strong></article>
+        <article><span>Total copies</span><strong>{{ total_copies }}</strong></article>
+        <article><span>Available now</span><strong>{{ available_copies }}</strong></article>
+    </div>
+
+    <form class="catalogue-filters" method="get">
+        <div class="catalogue-filter-field catalogue-filter-search">
+            <label for="book-search">Search catalogue</label>
+            <input id="book-search" type="search" name="search" value="{{ request.GET.search }}" placeholder="Title, author, or ISBN">
+        </div>
+        <div class="catalogue-filter-field">
+            <label for="book-category">Category</label>
+            <select id="book-category" name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if request.GET.category|stringformat:"s" == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Apply filters</button>
+        {% if request.GET.search or request.GET.category %}<a class="catalogue-clear" href="{% url 'books' %}">Clear</a>{% endif %}
+    </form>
+
+    <div class="catalogue-table-wrap">
+        <table class="catalogue-table">
+            <thead>
+                <tr><th scope="col">Book</th><th scope="col">Category</th><th scope="col">ISBN</th><th scope="col">Stock</th><th scope="col"><span>Actions</span></th><th 
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td><strong>{{ book.title }}</strong><span class="catalogue-author">by {{ book.author }}</span></td>
+                    <td><span class="category-tag">{{ book.category.name }}</span></td>
+                    <td><span class="catalogue-isbn">{{ book.isbn }}</span></td>
+                    <td><strong>{{ book.available }} <span class="stock-total">of {{ book.quantity }}</span></strong><span class="availability {% if book.available == 0 %}availability-out{% else %}availability-in{% endif %}">{% if book.available == 0 %}Unavailable{% else %}Available{% endif %}</span></td>
+                    <td class="catalogue-actions"><a href="{% url 'update_book' book.id %}">Edit</a><a class="catalogue-delete" href="{% url 'delete_book' book.id %}">Delete</a></td>
+                </tr>
+                {% empty %}
+                <tr><td class="catalogue-empty" colspan="5"><strong>No books found.</strong><span>Try another search or add a book to the catalogue.</span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

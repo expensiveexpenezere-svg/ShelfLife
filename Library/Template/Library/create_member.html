@@ -1,0 +1,27 @@
+{% extends "Library/base.html" %}
+{% block title %}Create Member{% endblock %}
+{% block content %}
+<div class="loan-card form-wide">
+    <div class="loan-card-header">
+        <h2>Register New Member</h2>
+        <p>Add a new person who can enter the library and borrow books.</p>
+    </div>
+
+    <form method="POST" class="loan-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field-group">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error-text">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Member</button>
+            <a href="{% url 'members' %}" class="btn btn-secondary">Back to Members</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

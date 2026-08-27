@@ -1,0 +1,117 @@
+{% extends "Library/base.html" %}
+{% load static %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+{% if user.is_authenticated %}
+
+    <section class="hero">
+        <h1>Welcome to<br><em>ShelfLife</em></h1>
+    <p class="tagline">Every book has a home, every reader a record. Browse the stacks, check what's due, and keep the shelves moving.</p>
+        <a href="{% url 'books' %}" class="btn">Browse Books</a>
+        
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Members</h3>
+            <p>Manage library members and their information.</p>
+            <a href="{% url 'members' %}" class="btn">View Members</a>
+        </div>
+        <div class="card">
+            <h3>Books</h3>
+            <p>Explore our collection of books available for lending.</p>
+            <a href="{% url 'books' %}" class="btn">View Books</a>
+        </div>
+        <div class="card">
+            <h3>Loans</h3>
+            <p>Manage active loans and keep track of due dates.</p>
+            <a href="{% url 'loans' %}" class="btn">View Loans</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-box"> 
+            <h2>150+</h2>
+            <p>Happy Members 👥</p>
+        </div>
+        <div class="stats-box">
+            <h2>1000+</h2>
+            <p>Books📚 Available</p>
+        </div>
+        <div class="stats-box">
+            <h2>50+</h2>
+            <p>Librarians</p>
+        </div>
+    </section>
+
+    </section>
+
+    <section class="join-us">
+        <div class="col-lg-6">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3 class="text-success">
+
+                        New to ShelfLife?
+
+                    </h3>
+
+                    <p>
+
+                        Join our community library today and enjoy borrowing books, tracking your loans, and discovering new reads.
+
+                    </p>
+
+                    <a href="{% url 'register' %}" class="btn btn-success">
+
+                        Become a Member
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% else %}
+<section class="login-gate" aria-labelledby="login-title">
+    <div class="login-modal" role="dialog" aria-modal="true">
+        <p class="login-kicker">ShelfLife Library</p>
+        <h1 id="login-title">Sign in to continue</h1>
+        <p>Use your ShelfLife username and password to open the library dashboard.</p>
+
+        {% if login_error %}
+            <p class="login-error" role="alert">{{ login_error }}</p>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" class="login-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+            <button type="submit" class="btn">Sign in</button>
+        </form>
+
+        <p class="login-register">New here? <a href="{% url 'register' %}">Create an account</a></p>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

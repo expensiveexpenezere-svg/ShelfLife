@@ -1,0 +1,36 @@
+
+{% extends "Library/base.html" %}
+{% block title %}Update Book{% endblock %}
+{% block content %}
+<h1>Update Book</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <ul class="book-form">
+        {{ form.as_p }}
+    </ul>
+    <button type="submit">Update Book</button>
+</form>
+
+<p><a href="{% url 'book_list' %}">Back to Book List</a></p>
+
+{% endblock %}
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Update Book
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'books' %}">
+    Back to Books
+</a>
+
+</body>
+</html>

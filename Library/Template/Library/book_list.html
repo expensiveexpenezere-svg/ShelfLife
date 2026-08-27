@@ -1,0 +1,13 @@
+<h1>Library Books</h1>
+
+{% for book in books %}
+
+<p>
+    {{ book.title }}
+</p>
+
+{% empty %}
+
+<p>No books available</p>
+
+{% endfor %}

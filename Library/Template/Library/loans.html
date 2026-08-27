@@ -1,0 +1,247 @@
+{% extends "Library/base.html" %}
+
+{% block title %}
+Loans | ShelfLife
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .loan-container {
+        background: rgba(255,255,255,0.95);
+        padding: 30px;
+        border-radius: 15px;
+        margin-top: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .loan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .loan-header h2 {
+        color: #1f2937;
+        font-size: 28px;
+    }
+
+    .add-btn {
+        background: #18b41e;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .search-box {
+        width: 300px;
+        padding: 10px 15px;
+        border-radius: 25px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        outline: none;
+    }
+
+    .loan-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .loan-table th {
+        background: #021309;
+        color: white;
+        padding: 14px;
+        text-align: left;
+    }
+
+    .loan-table td {
+        padding: 14px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .loan-table tr:hover {
+        background: #f1f5f9;
+    }
+
+    .status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .requested {
+        background:#fef3c7;
+        color:#92400e;
+    }
+
+    .approved {
+        background:#dcfce7;
+        color:#166534;
+    }
+
+    .returned {
+        background:#dbeafe;
+        color:#1e40af;
+    }
+
+    .overdue {
+        background:#fee2e2;
+        color:#991b1b;
+    }
+
+    .lost {
+        background:#e5e7eb;
+        color:#374151;
+    }
+
+    .action-btn {
+        padding:7px 12px;
+        border-radius:6px;
+        text-decoration:none;
+        color:white;
+        font-size:14px;
+        margin-right:5px;
+    }
+
+    .edit {
+        background:#16a34a;
+    }
+
+    .delete {
+        background:#dc2626;
+    }
+
+</style>
+
+
+<div class="loan-container">
+
+    <div class="loan-header">
+        <h2>📚 Loan Management</h2>
+
+        <a href="{% url 'create_loan' %}" class="add-btn">
+            + Add Loan
+        </a>
+    </div>
+
+
+    <input 
+        type="text" 
+        id="loanSearch"
+        class="search-box"
+        placeholder="Search member or book..."
+    >
+
+
+    <table class="loan-table">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Late Fee</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+
+        <tbody id="loanTable">
+
+        {% for loan in loans %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ loan.book.title }}</td>
+
+                <td>
+                    {{ loan.member.user.first_name }}
+                    {{ loan.member.user.last_name }}
+                </td>
+
+                <td>{{ loan.borrow_date }}</td>
+
+                <td>{{ loan.return_date }}</td>
+
+
+                <td>
+
+                    <span class="status {{ loan.status }}">
+                        {{ loan.status|title }}
+                    </span>
+
+                </td>
+
+
+                <td>
+                    GH₵ {{ loan.late_fee }}
+                </td>
+
+
+                <td>
+
+                    <a href="{% url 'update_loan' loan.id %}" class="action-btn edit">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_loan' loan.id %}" class="action-btn delete">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+
+        {% empty %}
+
+            <tr>
+                <td colspan="8">
+                    No loans available
+                </td>
+            </tr>
+
+        {% endfor %}
+
+
+        </tbody>
+
+    </table>
+
+
+</div>
+
+
+
+<script>
+
+document.getElementById("loanSearch").addEventListener("keyup", function(){
+
+    let value = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#loanTable tr");
+
+
+    rows.forEach(row => {
+
+        row.style.display =
+        row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+
+    });
+
+});
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "Library/base.html" %}
+{% block title %}Add Book{% endblock %}
+{% block content %}
+<div class="loan-card">
+    <div class="loan-card-header">
+        <h2>Add New Book</h2>
+        <p>Catalog a new book using the same polished form layout as the loan screen.</p>
+    </div>
+
+    <form method="post" class="loan-form">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="field-group">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <div class="field-help">{{ field.help_text }}</div>
+                {% endif %}
+                {% if field.errors %}
+                    <div class="error-text">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Book</button>
+            <a href="{% url 'book_list' %}" class="btn btn-secondary">Back to Book List</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

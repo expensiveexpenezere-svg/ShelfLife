@@ -1,0 +1,26 @@
+{% extends "Library/base.html" %}
+
+{% block title %}Export Data{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Export Library Data</h2>
+
+    <p>Select the format you want to export.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Export Format</label>
+
+        <select name="format">
+            <option value="csv">CSV</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Export</button>
+    </form>
+</div>
+{% endblock %}
